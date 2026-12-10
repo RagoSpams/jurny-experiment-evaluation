@@ -46,7 +46,7 @@ $env:DEMO_MODE = 'true'
 node --env-file=.env.production.local --import tsx scripts/prepare-hosted.ts
 ```
 
-7. Deploy: `npx vercel deploy --prod`. Share the production alias after the smoke checks below. The production deployment can be published through the authenticated CLI independently of GitHub integration. Automatic Git deployments require the Vercel GitHub app to have access to this private repository. Do not deploy schema-dependent changes before applying their additive migrations.
+7. Deploy: `npx vercel deploy --prod`. Share the production alias after the smoke checks below. The production deployment can be published through the authenticated CLI independently of GitHub integration. Automatic Git deployments are currently not connected: the Vercel GitHub app lacks access to this private repository. To enable them, install/configure Vercel at https://github.com/settings/installations, select `jurny-experiment-evaluation`, then run `npx vercel git connect https://github.com/RagoSpams/jurny-experiment-evaluation.git --yes`. This is optional for the live demo; CLI deployments work. Do not deploy schema-dependent changes before applying their additive migrations.
 
 Vercel's local project link and pulled environment files are ignored. They must never be committed. Changing the environment requires a new deployment. Build output and videos are excluded from submission/deployment artifacts.
 
