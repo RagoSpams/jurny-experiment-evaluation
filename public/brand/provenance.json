@@ -1,0 +1,16 @@
+{
+  "verified_on": "2026-12-09",
+  "site": "https://usejurny.com/",
+  "logo_url": "https://usejurny.com/lovable-uploads/bb454a78-d8c4-4776-aa28-246c06947dfc.png",
+  "icon_url": "https://usejurny.com/lovable-uploads/560e781d-c4c7-4e51-819a-b21fc0746540.png",
+  "font_url": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentsans/InstrumentSans%5Bwdth,wght%5D.ttf",
+  "font": "Instrument Sans",
+  "colors": {
+    "text": "#060510",
+    "primary": "#3e53ce",
+    "accent": "#c3f03d"
+  },
+  "logo_sha256": "b7b4148a4c9f2a3700eef073626d30d44a83dc2eeddaedcc17827eb429fa7593",
+  "note": "Logo and icon verified from live official DOM and preserved byte-for-byte. Independent take-home prototype, not an official release.",
+  "font_file": "instrument-sans.ttf (variable weights 400\u2013700)"
+}

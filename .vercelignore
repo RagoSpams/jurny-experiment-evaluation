@@ -1,0 +1,10 @@
+.git
+.env*
+output
+test-results
+playwright-report
+.playwright-mcp
+.impeccable
+submission
+design
+node_modules

@@ -1,0 +1,31 @@
+[
+  {
+    "name": "Simplified checkout",
+    "description": "Fictional experiment for an independent technical take-home. Outcomes and provider predictions are illustrative fixtures.",
+    "product_context": "Fictional online commerce and subscription business; no real client relationship.",
+    "audience": "First-time and returning customers across mobile and desktop. Keep the same audience definition for both variants.",
+    "conversion_objective": "Completed purchase within 7 days",
+    "variant_a": {
+      "description": "Original checkout with four steps and optional account creation.",
+      "url": null,
+      "actual": {
+        "participants": 1000,
+        "conversions": 120
+      }
+    },
+    "variant_b": {
+      "description": "Simplified two-step checkout with guest purchase enabled.",
+      "url": null,
+      "actual": {
+        "participants": 1000,
+        "conversions": 160
+      }
+    },
+    "start_date": "2026-09-12",
+    "end_date": "2026-09-12",
+    "metadata": {
+      "fictional": true
+    },
+    "fixture_key": "checkout"
+  }
+]

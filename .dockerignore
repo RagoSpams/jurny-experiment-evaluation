@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.env*
+.playwright-mcp
+.impeccable
+test-results
+playwright-report
+submission

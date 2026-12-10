@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+.vercel/
+output/
+.playwright-mcp/
+.impeccable/
+test-results/
+playwright-report/
+submission/*
+!submission/VERIFICATION.md
+!submission/screenshots/
+*.webm
+*.mp4
+design/

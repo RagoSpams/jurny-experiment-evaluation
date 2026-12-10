@@ -1,0 +1,54 @@
+services:
+  init:
+    profiles: [app]
+    build: .
+    command: ["sh", "-c", "node --import tsx scripts/migrate.ts && node --import tsx scripts/seed.ts"]
+    environment:
+      DATABASE_URL: postgresql://counterpart:counterpart_local@db:5432/counterpart
+      SIMULATION_PROVIDER: stub
+    depends_on:
+      db:
+        condition: service_healthy
+  web:
+    profiles: [app]
+    build: .
+    ports:
+      - "127.0.0.1:${JURNY_PORT:-3001}:3000"
+    environment:
+      DATABASE_URL: postgresql://counterpart:counterpart_local@db:5432/counterpart
+      SIMULATION_PROVIDER: stub
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/platform').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  worker:
+    profiles: [app]
+    build: .
+    command: ["node", "--import", "tsx", "scripts/worker.ts"]
+    environment:
+      DATABASE_URL: postgresql://counterpart:counterpart_local@db:5432/counterpart
+      SIMULATION_PROVIDER: stub
+    depends_on:
+      init:
+        condition: service_completed_successfully
+  db:
+    image: postgres:17-alpine
+    ports:
+      - "127.0.0.1:5442:5432"
+    environment:
+      POSTGRES_USER: counterpart
+      POSTGRES_PASSWORD: counterpart_local
+      POSTGRES_DB: counterpart
+    volumes:
+      - counterpart-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U counterpart"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+volumes:
+  counterpart-data:

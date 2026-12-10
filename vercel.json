@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "regions": ["iad1"],
+  "env": {
+    "DEMO_MODE": "true",
+    "EXECUTION_MODE": "serverless",
+    "SIMULATION_PROVIDER": "stub",
+    "BLACKBOX_MODE": "stub"
+  }
+}

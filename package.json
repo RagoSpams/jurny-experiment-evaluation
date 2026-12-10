@@ -1,0 +1,51 @@
+{
+  "name": "jurny-evaluation",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "demo": "node --env-file=.env.local --import tsx scripts/demo.ts",
+    "lint": "eslint src scripts tests playwright.config.ts --max-warnings=0",
+    "test:e2e": "playwright test",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "worker": "node --env-file=.env.local --import tsx scripts/worker.ts",
+    "db:migrate": "node --env-file=.env.local --import tsx scripts/migrate.ts",
+    "demo:seed": "node --env-file=.env.local --import tsx scripts/seed.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write src scripts tests docs README.md DESIGN.md PRODUCT.md submission/VERIFICATION.md package.json tsconfig.json next.config.ts playwright.config.ts vercel.json",
+    "format:check": "prettier --check src scripts tests docs README.md DESIGN.md PRODUCT.md submission/VERIFICATION.md package.json tsconfig.json next.config.ts playwright.config.ts vercel.json",
+    "test": "tsx --test tests/*.test.ts",
+    "test:integration": "node --env-file=.env.local --import tsx scripts/smoke.ts",
+    "test:recovery": "node --env-file=.env.local --import tsx scripts/recovery-smoke.ts",
+    "test:aggregate": "node --env-file=.env.local --import tsx scripts/evaluation-smoke.ts",
+    "test:restart": "tsx scripts/restart-check.ts",
+    "scan:secrets": "tsx scripts/secret-scan.ts",
+    "demo:prepare-hosted": "node --env-file=.env.production.local --import tsx scripts/prepare-hosted.ts"
+  },
+  "dependencies": {
+    "csv-parse": "^7.0.3",
+    "lucide-react": "^0.577.0",
+    "next": "16.5.1",
+    "pg": "^8.23.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.0.0",
+    "@types/pg": "^8.16.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "eslint": "^10.16.0",
+    "eslint-config-next": "^16.5.1",
+    "prettier": "^3.10.2",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": "24.x"
+  }
+}
